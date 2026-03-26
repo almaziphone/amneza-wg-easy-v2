@@ -85,6 +85,12 @@
           </div>
         </div> -->
 
+        <div v-if="showAwgMigrationWarning"
+          class="bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700 rounded-md px-4 py-3 mb-4 text-sm text-amber-900 dark:text-amber-200">
+          <strong>{{$t("awgMigrationTitle")}}</strong>
+          <div class="mt-1">{{$t("awgMigrationDescription")}}</div>
+        </div>
+
         <div class="shadow-md rounded-lg bg-white dark:bg-neutral-700 overflow-hidden">
           <div class="flex flex-row flex-auto items-center p-3 px-5 border-b-2 border-gray-100 dark:border-neutral-600">
             <div class="flex-grow">
@@ -156,6 +162,11 @@
                           class="rounded px-1 border-2 dark:bg-neutral-700 border-gray-100 dark:border-neutral-600 focus:border-gray-200 dark:focus:border-neutral-500 dark:placeholder:text-neutral-500 outline-none w-30" />
                         <span v-show="clientEditNameId !== client.id"
                           class="border-t-2 border-b-2 border-transparent">{{client.name}}</span>
+                        <span v-if="client.protocolVersion !== 'awg2'"
+                          class="ml-2 inline-flex items-center rounded bg-amber-100 dark:bg-amber-900/40 px-2 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-200"
+                          :title="$t('awgLegacyBadgeTooltip')">
+                          {{$t("awgLegacyBadge")}}
+                        </span>
 
                         <!-- Edit -->
                         <span v-show="clientEditNameId !== client.id"

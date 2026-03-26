@@ -29,6 +29,10 @@ const messages = { // eslint-disable-line no-unused-vars
     madeBy: 'Made by',
     donate: 'Donate',
     toggleCharts: 'Show/hide Charts',
+    awgMigrationTitle: 'Client configs require regeneration',
+    awgMigrationDescription: 'Legacy profiles were detected after AmneziaWG 2.0 migration. Re-download configs for clients to apply new protocol parameters.',
+    awgLegacyBadge: 'legacy',
+    awgLegacyBadgeTooltip: 'This client still uses legacy profile and should be regenerated for AWG 2.0.',
     theme: { dark: 'Dark theme', light: 'Light theme', auto: 'Auto theme' },
   },
   ua: {
@@ -84,6 +88,10 @@ const messages = { // eslint-disable-line no-unused-vars
     downloadConfig: 'Скачать конфигурацию',
     madeBy: 'Автор',
     donate: 'Поблагодарить',
+    awgMigrationTitle: 'Нужно перевыпустить клиентские конфиги',
+    awgMigrationDescription: 'После миграции на AmneziaWG 2.0 найдены legacy-профили. Перескачайте конфиги клиентов, чтобы применились новые параметры протокола.',
+    awgLegacyBadge: 'legacy',
+    awgLegacyBadgeTooltip: 'Этот клиент использует legacy-профиль, его нужно перевыпустить для AWG 2.0.',
   },
   tr: { // Müslüm Barış Korkmazer @babico
     name: 'İsim',

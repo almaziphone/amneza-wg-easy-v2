@@ -402,6 +402,9 @@ new Vue({
     }).catch((err) => console.error(err));
   },
   computed: {
+    showAwgMigrationWarning() {
+      return Array.isArray(this.clients) && this.clients.some((client) => client.requiresRegeneration);
+    },
     chartOptionsTX() {
       const opts = {
         ...this.chartOptions,

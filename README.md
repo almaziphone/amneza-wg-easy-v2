@@ -36,6 +36,34 @@ We provide more then 1 docker image to get, this will help you decide which one 
 
 ## Installation
 
+### Native installation (recommended)
+
+Install the app and protocol packages on the host (without protocol Docker base image):
+
+```bash
+chmod +x ./scripts/install-native.sh
+sudo ./scripts/install-native.sh
+```
+
+The installer configures:
+
+* host packages (`amneziawg`, `amneziawg-tools`, `dkms`)
+* systemd service `amnezia-wg-easy.service`
+* environment file `/etc/amnezia-wg-easy.env`
+
+To remove native service:
+
+```bash
+chmod +x ./scripts/uninstall-native.sh
+sudo ./scripts/uninstall-native.sh
+```
+
+For native install/update workflow see [`docs/native-install-update.md`](docs/native-install-update.md).
+
+Detailed migration and rollback steps: [`docs/native-migration.md`](docs/native-migration.md).
+
+### Docker installation (legacy)
+
 ### 1. Install Docker
 
 If you haven't installed Docker yet, install it by running:
@@ -50,7 +78,7 @@ And log in again.
 
 ### 2. Run AmneziaWG Easy
 
-```
+```bash
   docker run -d \
   --name=amnezia-wg-easy \
   -e LANGUAGE=en \
@@ -96,6 +124,7 @@ These options can be configured by setting environment variables using `-e KEY="
 | `WG_HOST` | - | `vpn.myserver.com` | The public hostname of your VPN server. |
 | `WG_DEVICE` | `eth0` | `ens6f0` | Ethernet device the AmneziaWG traffic should be forwarded through. |
 | `WG_PORT` | `51820` | `12345` | The public UDP port of your VPN server. AmneziaWG will listen on that (othwise default) inside the Docker container. |
+| `WG_INTERFACE` | `wg0` | `awg0` | Interface name used by `awg-quick`/`wg-quick` and config files (`<iface>.conf`, `<iface>.json`). |
 | `WG_MTU` | `null` | `1420` | The MTU the clients will use. Server uses default WG MTU. |
 | `WG_PERSISTENT_KEEPALIVE` | `0` | `25` | Value in seconds to keep the "connection" open. If this value is 0, then connections won't be kept alive. |
 | `WG_DEFAULT_ADDRESS` | `10.8.0.x` | `10.6.0.x` | Clients IP address range. |
@@ -112,10 +141,17 @@ These options can be configured by setting environment variables using `-e KEY="
 | `JMAX` | `1000` | `250` | Junk packet maximum size — maximum size for Junk packets. |
 | `S1` | `random` | `75` | Init packet junk size — the size of random data that will be added to the init packet, the size of which is initially fixed. |
 | `S2` | `random` | `75` | Response packet junk size — the size of random data that will be added to the response packet, the size of which is initially fixed. |
-| `H1` | `random` | `1234567891` | Init packet magic header — the header of the first byte of the handshake. Must be < uint_max. |
-| `H2` | `random` | `1234567892` | Response packet magic header — header of the first byte of the handshake response. Must be < uint_max. |
-| `H3` | `random` | `1234567893` | Underload packet magic header — UnderLoad packet header. Must be < uint_max. |
-| `H4` | `random` | `1234567894` | Transport packet magic header — header of the packet of the data packet. Must be < uint_max. |
+| `S3` | `random` | `32` | Cookie reply padding size (AWG 2.0). |
+| `S4` | `random` | `16` | Transport data padding size for data packets (AWG 2.0). |
+| `H1` | `random` | `1234567891` or `471800590-471800690` | Init packet magic header. Supports a single value or a range (AWG 2.0). |
+| `H2` | `random` | `1234567892` or `1246894907-1246895000` | Response packet magic header. Supports a single value or a range (AWG 2.0). |
+| `H3` | `random` | `1234567893` or `923637689-923637690` | Underload packet magic header. Supports a single value or a range (AWG 2.0). |
+| `H4` | `random` | `1234567894` or `1769581055-1869581055` | Transport packet magic header. Supports a single value or a range (AWG 2.0). |
+| `I1` | `` | `<b 0xc700000001><rc 8><t><r 100>` | Signature packet #1 (AWG 2.0 CPS). |
+| `I2` | `` | `<b 0xf6ab3267fa><t><rc 20><r 80>` | Signature packet #2 (AWG 2.0 CPS). |
+| `I3` | `` | `<b ...>` | Signature packet #3 (AWG 2.0 CPS). |
+| `I4` | `` | `<b ...>` | Signature packet #4 (AWG 2.0 CPS). |
+| `I5` | `` | `<b ...>` | Signature packet #5 (AWG 2.0 CPS). |
 
 > If you change `WG_PORT`, make sure to also change the exposed port.
 
